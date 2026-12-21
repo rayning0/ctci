@@ -4,5 +4,10 @@
   ],
   "basedpyright.analysis.exclude": [
     "python_cheat_sheet.py"
-  ]
+  ],
+  "[go]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": false
+  }
 }
