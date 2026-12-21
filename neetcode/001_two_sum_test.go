@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/stretchr/testify/assert"
+	"slices"
 )
 
 func twoSum(nums []int, target int) []int {
@@ -29,7 +29,10 @@ func TestTwoSum(t *testing.T) {
 		{[]int{3, 2, 4}, 6, []int{1, 2}},
 		{[]int{3, 3}, 6, []int{0, 1}},
 	}
-	for _, test := range tests {
-		assert.Equal(t, test.want, twoSum(test.nums, test.target))
+	for _, tt := range tests {
+		got := twoSum(tt.nums, tt.target)
+		if !slices.Equal(got, tt.want) {
+			t.Errorf("got: %v, want: %v", got, tt.want)
+		}
 	}
 }
